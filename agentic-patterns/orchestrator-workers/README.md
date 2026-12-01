@@ -28,15 +28,15 @@ The implementation uses Spring AI's ChatClient for LLM interactions and consists
 
 ```java
 public class OrchestratorWorkers {
-    public WorkerResponse process(String taskDescription) {
+    public FinalResponse process(String taskDescription) {
         // 1. Orchestrator analyzes task and determines subtasks
         OrchestratorResponse orchestratorResponse = // ...
 
-        // 2. Workers process subtasks in parallel
+        // 2. Process each subtask in the order returned by the orchestrator
         List<String> workerResponses = // ...
 
-        // 3. Results are combined into final response
-        return new WorkerResponse(/*...*/);
+        // 3. Return the analysis together with the ordered worker responses
+        return new FinalResponse(orchestratorResponse.analysis(), workerResponses);
     }
 }
 ```
@@ -48,7 +48,7 @@ ChatClient chatClient = // ... initialize chat client
 OrchestratorWorkers agent = new OrchestratorWorkers(chatClient);
 
 // Process a task
-WorkerResponse response = agent.process(
+OrchestratorWorkers.FinalResponse response = agent.process(
     "Generate both technical and user-friendly documentation for a REST API endpoint"
 );
 

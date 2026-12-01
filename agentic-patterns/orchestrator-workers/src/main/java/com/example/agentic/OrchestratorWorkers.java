@@ -163,12 +163,12 @@ public class OrchestratorWorkers {
 	/**
 	 * Processes a task using the orchestrator-workers pattern.
 	 * First, the orchestrator analyzes the task and breaks it down into subtasks.
-	 * Then, workers execute each subtask in parallel.
-	 * Finally, the results are combined into a single response.
+	 * Workers then process the subtasks sequentially in the order returned by
+	 * the orchestrator.
 	 * 
 	 * @param taskDescription Description of the task to be processed
-	 * @return WorkerResponse containing the orchestrator's analysis and combined
-	 *         worker outputs
+	 * @return a {@link FinalResponse} containing the orchestrator's analysis and
+	 *         the ordered worker outputs
 	 * @throws IllegalArgumentException if taskDescription is null or empty
 	 */
 	@SuppressWarnings("null")
